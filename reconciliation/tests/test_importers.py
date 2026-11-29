@@ -54,6 +54,16 @@ class ImporterTests(unittest.TestCase):
         self.assertEqual(transactions[0].tender_type, "card")
         self.assertEqual(transactions[0].amount, "1280.10")
 
+    def test_pos_daily_report_reads_online_sales_column(self):
+        content = (
+            "Business Date,Close ID,Card Sales,Online Sales\n"
+            "2026-05-01,close-1001,100.00,64.25\n"
+        )
+
+        transactions = parse_pos_daily_report(content, source_import_id="import-pos")
+
+        self.assertIn(("sale", "online", "64.25"), {(t.category, t.tender_type, t.amount) for t in transactions})
+
     def test_woocommerce_completed_orders_create_online_sales(self):
         content = (
             "Order ID,Date,Status,Total,Payment Method\n"
