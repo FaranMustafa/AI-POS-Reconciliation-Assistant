@@ -61,6 +61,7 @@ def parse_pos_daily_report(content: str, source_import_id: str) -> List[Canonica
             ("card", "Card Sales", "sale"),
             ("fuel", "Fuel Sales", "sale"),
             ("lottery", "Lottery Net", "settlement"),
+            ("online", "Online Sales", "sale"),
         ]
         for tender_type, field_name, category in tender_fields:
             amount = _money(row.get(field_name, "0"))

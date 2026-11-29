@@ -8,3 +8,8 @@ db.sqlite3
 .idea/
 media/
 staticfiles/
+
+# built agent-skill artifacts
+skill/pos-reconciliation/scripts/reconciliation/
+skill/pos-reconciliation/examples/
+skill/dist/
