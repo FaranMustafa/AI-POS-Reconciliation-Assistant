@@ -30,3 +30,7 @@ python3 manage.py test                                 # 44 Django tests
 python3 manage.py runserver
 ```
 
+
+## License
+
+MIT. See [LICENSE](LICENSE).
